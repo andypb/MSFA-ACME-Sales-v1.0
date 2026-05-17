@@ -32,7 +32,7 @@ public class EventsProcessor implements  Runnable{
      */
     @Override
     public void run() {
-        while(true) {
+        while(!Thread.interrupted()) {
             // 1. Get the unprocessed events
             ArrayList<ProposalEvent> unsentEvents = proposalEventRepo.getUnprocessed();
 
