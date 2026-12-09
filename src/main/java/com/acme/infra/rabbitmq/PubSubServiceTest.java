@@ -12,12 +12,15 @@ import java.util.HashMap;
  * In order to use this test you MUST do the following:
  * 1. Setup your RabbitMQ exchange
  *    Type = topic   Name = acme.sales.topic
+ *
  * 2. Create a queue.
  *    Name = email.notifications
  *    This a queue that may be serviced by multiple workers.
+ *
  * 3. Create the binding between queue and exchange
  *    Binding Routing Key = acme.sales.bookingconfirmed
  *    All messages to this topic will be routed to the queue
+ *
  * 4. Copy paste the AMQP_URL in the code
  *
  * Test Publish:
@@ -40,10 +43,12 @@ import java.util.HashMap;
 public class PubSubServiceTest {
 
     // MUST replace this URL to your instance on RabbitMQ
-    private static final String AMQP_URL="amqps://lolgkfrt:JrxrfAVFIzKhztFY4NCLTtyRwvEIaFEX@shark.rmq.cloudamqp.com/lolgkfrt";
+    //private static final String AMQP_URL="amqps://lolgkfrt:JrxrfAVFIzKhztFY4NCLTtyRwvEIaFEX@shark.rmq.cloudamqp.com/lolgkfrt";
+    private static final String AMQP_URL = "amqps://ehscubfm:5W5pFSqGwBYm85VILoidVKh4opLN8PMX@rattlesnake.rmq.cloudamqp.com/ehscubfm";
 
     private static final String AMQP_EXCHANGE = "acme.sales.topic";
     private static final String AMQP_TOPIC = "acme.sales.bookingconfirmed";
+    private static final String EMAIL_NOTIFICATIONS_QUEUE = "email.notifications";
 
 
     public static void main(String[] args) throws  Exception{
@@ -55,10 +60,10 @@ public class PubSubServiceTest {
         //2. Start the connection
         pubSubService.start();
 
-        String message ="This is a test message sent @ "+new Date();
+        String message ="This is a test message sent @ " + new Date();
 
         //3. Test the publish
-//        pubSubService.publish(message);
+        pubSubService.publish(message);
 
         //4. Test the subscribe
         subscribeTest(pubSubService);
@@ -72,20 +77,16 @@ public class PubSubServiceTest {
     }
 
     private static void subscribeTest(PubSubService pubSubService){
-
         // Handler for the message
         MessageHandler messageHandler = (message) -> {
-            System.out.println(message);
+            System.out.printf("Received message:%n%s%n", message);
         };
-
         try {
-
-            pubSubService.subscribe(messageHandler);
+            pubSubService.subscribe(messageHandler, EMAIL_NOTIFICATIONS_QUEUE);
 
         } catch(MessagingException me){
             me.printStackTrace();
         }
-
     }
 
     private static HashMap<String, String>  setupProperties(){
@@ -93,7 +94,6 @@ public class PubSubServiceTest {
         props.put("AMQP_URL", AMQP_URL);
         props.put("AMQP_EXCHANGE", AMQP_EXCHANGE);
         props.put("AMQP_TOPIC", AMQP_TOPIC);
-
         return props;
     }
 

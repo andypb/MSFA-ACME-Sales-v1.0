@@ -13,6 +13,8 @@ import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.concurrent.TimeoutException;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
+
 /**
  * Encapsulates the messaging API for Rabbit MQ
  *
@@ -78,14 +80,14 @@ public class PubSubService implements MessagingService {
      */
     @Override
     public void publish(String data) throws MessagingException {
-        if(channel == null && !channel.isOpen()){
+        if(channel == null || !channel.isOpen()){
             throw new MessagingException("RabbitMQ channel is not open. Please call start() first !!");
         }
-
-        byte[] bytes = null;
+        byte[] bytes;
         try{
-            bytes = data.getBytes("UTF-8");
+            bytes = data.getBytes(UTF_8);
             channel.basicPublish(AMQP_EXCHANGE, AMQP_TOPIC, null, bytes);
+            System.out.printf("Published message: %n%s%n", data);
         } catch(UnsupportedEncodingException uese){
             throw new MessagingException("Data could not be converted to UTF-8!!",uese);
         } catch (IOException ioe){
@@ -102,10 +104,9 @@ public class PubSubService implements MessagingService {
      */
     @Override
     public void subscribe(MessageHandler handler) throws MessagingException {
-        if(channel == null && !channel.isOpen()){
+        if(channel == null || !channel.isOpen()){
             throw new MessagingException("RabbitMQ channel is not open. Please call start() first !!");
         }
-
         try {
             String queueName = channel.queueDeclare().getQueue();
             subscribe(handler, queueName);
@@ -124,20 +125,22 @@ public class PubSubService implements MessagingService {
      */
     @Override
     public void subscribe(MessageHandler handler, String queueName) throws MessagingException {
-        if(channel == null && !channel.isOpen()){
+        System.out.printf("Subscribing to queue name: %s%n", queueName);
+        if(channel == null || !channel.isOpen()){
             throw new MessagingException("RabbitMQ channel is not open. Please call start() first !!");
         }
-
         try {
             channel.queueBind(queueName, AMQP_EXCHANGE, AMQP_TOPIC);
-
+            long messageCount = channel.messageCount(queueName);
+            System.out.printf("Message count: %d%n", messageCount);
             // Callback function
             DeliverCallback deliverCallback = (consumerTag, delivery) -> {
-                String message = new String(delivery.getBody(), "UTF-8");
+                String message = new String(delivery.getBody(), UTF_8);
                 handler.handleMessage(message);
             };
 
-            channel.basicConsume(queueName, true, deliverCallback, consumerTag -> { });
+            String tag = channel.basicConsume(queueName, true, deliverCallback, consumerTag -> { });
+            System.out.printf("Consumer tag returned from basicConsume(): %s%n", tag);
 
         } catch(IOException ioe){
             throw new MessagingException("RabbitMQ subscription error !!!", ioe);
@@ -152,10 +155,9 @@ public class PubSubService implements MessagingService {
      */
     @Override
     public void stop() throws MessagingException{
-        if(channel == null && !channel.isOpen()){
+        if(channel == null || !channel.isOpen()){
             throw new MessagingException("RabbitMQ channel is not open. Please call start() first !!");
         }
-
         try {
             channel.close();
             connection.close();
