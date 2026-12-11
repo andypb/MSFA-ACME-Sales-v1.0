@@ -13,7 +13,7 @@ import java.util.ArrayList;
 public class BookingConfirmationRepoFake implements BookingConfirmationRepo {
 
     // In memory collection to simulate the database
-    private ArrayList<BookingConfirmation> collection = new ArrayList<>();
+    private final ArrayList<BookingConfirmation> collection = new ArrayList<>();
 
     // Added for event messaging
     private MessagingService messagingService;

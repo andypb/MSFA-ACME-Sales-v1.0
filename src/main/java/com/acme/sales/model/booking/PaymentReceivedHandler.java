@@ -8,20 +8,20 @@ import com.acme.sales.model.utils.event.EventHandler;
 /**
  * Represents the Event Handler for PaymentReceived
  */
-public class PaymentReceived implements EventHandler  {
+public class PaymentReceivedHandler implements EventHandler  {
 
-    private BookingConfirmationRepo  bookingConfirmationRepo;
+    private final BookingConfirmationRepo  bookingConfirmationRepo;
 
     /**
      * Needs access to the BookingConfirmation repo
      */
-    public PaymentReceived(BookingConfirmationRepo  bookingConfirmationRepo){
+    public PaymentReceivedHandler(BookingConfirmationRepo  bookingConfirmationRepo){
         this.bookingConfirmationRepo = bookingConfirmationRepo;
     }
 
     @Override
     public void handle(Event event) {
-        // This is where the event is handeled
+        // This is where the event is handled
 
         // 1. Event payload is a PaymentAudit type
         PaymentAudit paymentAudit = ((com.acme.sales.model.payment.PaymentReceived)  event).getPaymentAudit();
@@ -32,7 +32,7 @@ public class PaymentReceived implements EventHandler  {
         // 3. Pull the booking confirmation from the repo
         BookingConfirmation bookingConfirmation = bookingConfirmationRepo.get(bookingReference);
 
-        // 4. Update the booking reference with the
+        // 4. Update the booking reference with the payment confirmation
         //    This will update the state of BookingConfirmation to PENDING_RESERVATION
         bookingConfirmation.setPaymentConfirmationReference(paymentAudit.getReference(), paymentAudit.getTransactionDate());
         bookingConfirmationRepo.add(bookingConfirmation);

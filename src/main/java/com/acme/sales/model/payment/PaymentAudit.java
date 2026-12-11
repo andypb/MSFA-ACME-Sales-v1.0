@@ -16,10 +16,10 @@ import java.util.Date;
  */
 public class PaymentAudit {
 
-    private long     reference;         // This is the reference for the audit record for the payment
-    private String   vendorReference;   // This is the reference returned by the payment gateway vndor
-    private int      bookingReference;  // This is the reference to the Booking for which payment audit is created
-    private Date     transactionDate;
+    private long reference;         // This is the reference for the audit record for the payment
+    private String vendorReference;   // This is the reference returned by the payment gateway vndor
+    private final int bookingReference;  // This is the reference to the Booking for which payment audit is created
+    private Date transactionDate;
 
 
     private String   transactionType;  // Charge, Refund
@@ -35,13 +35,13 @@ public class PaymentAudit {
     private int      expiryYear;
 
     // used for refund - related to original reference
-    private long      relatedReference;
+    private long relatedReference;
 
 
     /**
      * This aggregate is aware of the Repository
      */
-    private  PaymentAuditRepo     paymentAuditRepo;
+    private final PaymentAuditRepo paymentAuditRepo;
 
 
     /**
@@ -49,8 +49,8 @@ public class PaymentAudit {
      */
     public PaymentAudit(long reference, String vendorReference, int bookingReference, Date transactionDate, String transactionType, double transactionAmount,
                         String cardHolderLastName, String cardHolderFirstName,
-                        String   creditCardNumber, String   zipCode,  int      expiryMonth, int      expiryYear,
-                        long      relatedReference, PaymentAuditRepo paymentAuditRepo) {
+                        String creditCardNumber, String zipCode, int expiryMonth, int expiryYear,
+                        long relatedReference, PaymentAuditRepo paymentAuditRepo) {
 
         this.reference = reference;
         this.vendorReference = vendorReference;
@@ -72,7 +72,6 @@ public class PaymentAudit {
      * This creates an instance of the payment audit that is used for processing the payment
      */
     public PaymentAudit(int bookingReference, String transactionType, PaymentAuditRepo paymentAuditRepo) {
-
         // MUST set to 0 to indicate that this is a new payment instance
         this.reference = 0;
         this.vendorReference = null;
@@ -96,11 +95,11 @@ public class PaymentAudit {
      *
      * NOTE: This implementation is NOT atomic as it is for simplicity/demonstration purposes only
      */
-    public long processPayment(String creditCardNumber,  int expiryMonth, int expiryYear, String zipCode, double amount,
+    public long processPayment(String creditCardNumber, int expiryMonth, int expiryYear, String zipCode, double amount,
                                String cardHolderLastName, String cardHolderFirstName,
                                PaymentGateway paymentGateway) {
 
-        if(isAlreadyProcessed()){
+        if(isAlreadyProcessed()) {
             // This represents an already processed payment
             // throw an Exception
             return -1;
@@ -128,16 +127,12 @@ public class PaymentAudit {
         // Aggregate Saves itself
         this.reference = paymentAuditRepo.add(this);
         if(this.reference > 0){
-
             // Raise the Event
             Event event = new PaymentReceived(this);
             EventBus.raise(event);
-
             return this.reference;
-
         } else {
             // There is a problem - someone need to be notified "Payment processed & Payment Audit could NOT be created !!!!
-
             return -1;
         }
     }

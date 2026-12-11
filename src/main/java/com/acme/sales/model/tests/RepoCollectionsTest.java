@@ -12,10 +12,10 @@ import com.acme.sales.model.repo.BookingConfirmationRepo;
 import com.acme.sales.model.repo.CustomerRepo;
 import com.acme.sales.model.repo.ProposalRepo;
 import com.acme.sales.model.repo.VacationPackageRepo;
-import com.acme.sales.model.tests.fake.repo.BookingConfirmationRepoFake;
-import com.acme.sales.model.tests.fake.repo.CustomerRepoFake;
-import com.acme.sales.model.tests.fake.repo.ProposalRepoFake;
-import com.acme.sales.model.tests.fake.repo.VacatonPackageRepoFake;
+import com.acme.sales.model.tests.repo.BookingConfirmationRepoFake;
+import com.acme.sales.model.tests.repo.CustomerRepoFake;
+import com.acme.sales.model.tests.repo.ProposalRepoFake;
+import com.acme.sales.model.tests.repo.VacatonPackageRepoFake;
 import com.acme.utils.DateUtility;
 
 import java.util.ArrayList;

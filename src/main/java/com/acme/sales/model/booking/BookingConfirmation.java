@@ -169,13 +169,13 @@ public class BookingConfirmation {
 
 
     public String toString(){
-        String str = "Booking Reference="+this.reference+" Proposal reference="+this.proposalReference+" Customer Reference="+this.customerReference;
-        str += " Status="+this.status;
-        str += "[";
+        StringBuilder str = new StringBuilder("Booking Reference=" + this.reference + " Proposal reference=" + this.proposalReference + " Customer Reference=" + this.customerReference);
+        str.append(" Status=").append(this.status);
+        str.append("[");
         for(Reservation r : this.reservations){
-            str += "\t" + r + "{ Dates= "+r.getStartDate()+" to "+r.getEndDate()+"}" ;
+            str.append("\t").append(r).append("{ Dates= ").append(r.getStartDate()).append(" to ").append(r.getEndDate()).append("}");
         }
-        str += "]";
-        return str;
+        str.append("]");
+        return str.toString();
     }
 }

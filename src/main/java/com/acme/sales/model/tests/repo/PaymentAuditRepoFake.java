@@ -10,16 +10,13 @@ import java.util.ArrayList;
  */
 public class PaymentAuditRepoFake implements PaymentAuditRepo {
 
-    private ArrayList<PaymentAudit>  paymentAudits = new ArrayList<>();
+    private final ArrayList<PaymentAudit> paymentAudits = new ArrayList<>();
 
     @Override
     public long add(PaymentAudit paymentAudit) {
         paymentAudits.add(paymentAudit);
-
         // Generate a fake reference number
-        long fakeReference = System.currentTimeMillis();
-
-        return fakeReference;
+        return System.currentTimeMillis();
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.acme.sales.model.utils.event;
 
 
+import java.util.HashMap;
 import java.util.Hashtable;
 
 /**
@@ -9,8 +10,7 @@ import java.util.Hashtable;
  */
 public class EventBus {
     // Holds an instance of the EventBus for each Event type i.e., name
-    private static Hashtable<String, EventDispatcher>  eventDispatchers = new Hashtable();
-
+    private static final HashMap<String, EventDispatcher> eventDispatchers = new HashMap<>();
 
     /**
      * Raise the event

@@ -43,7 +43,7 @@ public class EventDispatcher {
      */
     public boolean dispatch(Event event){
         // 1. Check if handlers exist
-        if(handlers.size() == 0) return false;
+        if(handlers.isEmpty()) return false;
 
         // 2. Loop through the handlers and invoke handle function
         for(EventHandler handler : handlers){
