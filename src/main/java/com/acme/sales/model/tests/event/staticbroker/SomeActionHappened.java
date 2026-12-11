@@ -6,10 +6,10 @@ import com.acme.sales.model.utils.event.EventHandler;
 /**
  * Test Handler
  */
-public class SomeActionHappened implements EventHandler {
+public class SomeActionHappened implements EventHandler<SomeAction> {
 
     @Override
-    public void handle(Event event) {
+    public void handle(SomeAction event) {
 
         System.out.println(this.getClass()+": Handler executed");
     }

@@ -129,10 +129,11 @@ public class PaymentAudit {
         if(this.reference > 0){
             // Raise the Event
             Event event = new PaymentReceived(this);
-            EventBus.raise(event);
+            boolean raised = EventBus.raise(event);
+            System.out.printf("Event raised/dispatched: %b%n", raised);
             return this.reference;
         } else {
-            // There is a problem - someone need to be notified "Payment processed & Payment Audit could NOT be created !!!!
+            // There is a problem - someone need to be notified Payment processed & Payment Audit could NOT be created !!!!
             return -1;
         }
     }
@@ -159,7 +160,7 @@ public class PaymentAudit {
         }
 
         // 1. Create a clone of this object
-        //    newPaymentAudit
+        //    newPaymentAudit.clone()
         //    newPaymentAudit.relatedReference = this.reference
 
         // 2. Execute the processRefund on paymentGateway

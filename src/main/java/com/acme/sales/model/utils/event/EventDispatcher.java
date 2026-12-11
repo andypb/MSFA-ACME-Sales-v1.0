@@ -13,7 +13,7 @@ public class EventDispatcher {
 
     public final String eventName;
 
-    ArrayList<EventHandler>  handlers = new ArrayList<>();
+    ArrayList<EventHandler<? extends Event>>  handlers = new ArrayList<>();
 
     public EventDispatcher(String eventName) {
         this.eventName = eventName;
@@ -22,7 +22,7 @@ public class EventDispatcher {
     /**
      * Registers the handler
      */
-    public boolean register(EventHandler handler){
+    public boolean register(EventHandler<? extends Event> handler){
 
         // 1. Make sure that Hanlder is not registered already - otherwise you have duplication issues !!!
         if(handlers.contains(handler)){
@@ -33,7 +33,7 @@ public class EventDispatcher {
         return handlers.add(handler);
     }
 
-    public boolean deregister(EventHandler handler){
+    public boolean deregister(EventHandler<? extends Event> handler){
         return handlers.remove(handler);
     }
 
@@ -41,16 +41,16 @@ public class EventDispatcher {
      * Executes the event handler code for all registered handlers
      * @param event
      */
+    @SuppressWarnings("unchecked")
     public boolean dispatch(Event event){
         // 1. Check if handlers exist
         if(handlers.isEmpty()) return false;
 
         // 2. Loop through the handlers and invoke handle function
-        for(EventHandler handler : handlers){
-            handler.handle(event);
+        for(EventHandler<? extends Event> handler : handlers){
+            ((EventHandler<Event>)handler).handle(event);
         }
-
-        // 3. Return true to indicate action was scuccessful
+        // 3. Return true to indicate action was successful
         return true;
     }
 }

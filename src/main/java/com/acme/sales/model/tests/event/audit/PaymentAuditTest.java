@@ -40,7 +40,9 @@ public class PaymentAuditTest {
 
         // 2. Create an instance of the Handler & Register the handler
         System.out.printf("===== Register the handler ==== PaymentReceivedHandler ====%n");
-        EventBus.register(EVENT_PAYMENT_RECEIVED, new PaymentReceivedHandler(bookingConfirmationRepo));
+        boolean registered = EventBus.register(EVENT_PAYMENT_RECEIVED, new PaymentReceivedHandler(bookingConfirmationRepo));
+        System.out.printf("Handler registered: %s%n", registered);
+
 
         // 3. The repo is already initialized with a Booking confirmation with reference = 928
         BookingConfirmation  bookingConfirmation = bookingConfirmationRepo.get(928);

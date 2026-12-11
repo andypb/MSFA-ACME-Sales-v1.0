@@ -1,8 +1,6 @@
 package com.acme.sales.model.utils.event;
 
-
 import java.util.HashMap;
-import java.util.Hashtable;
 
 /**
  * Static class that stores the Event Dispatchers for each Event name
@@ -31,7 +29,7 @@ public class EventBus {
      * Register a handler
      * @return false = Does not indicate an error; just that handler is already registered
      */
-    public static boolean register(String eventName, EventHandler  handler){
+    public static boolean register(String eventName, EventHandler<? extends Event> handler){
 
         // 1. Find the dispatcher for the given eventName
         EventDispatcher  eventDispatcher = eventDispatchers.get(eventName);
@@ -49,7 +47,7 @@ public class EventBus {
      * De register a handler
      * @return false = Does not indicate an error; just that handler was not found
      */
-    public static boolean deregister(String eventName,EventHandler  handler){
+    public static boolean deregister(String eventName, EventHandler<? extends Event>  handler){
         EventDispatcher  eventDispatcher = eventDispatchers.get(eventName);
         if(eventDispatcher == null){
             return false;

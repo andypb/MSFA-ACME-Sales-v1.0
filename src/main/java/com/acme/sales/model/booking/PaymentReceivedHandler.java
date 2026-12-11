@@ -1,6 +1,7 @@
 package com.acme.sales.model.booking;
 
 import com.acme.sales.model.payment.PaymentAudit;
+import com.acme.sales.model.payment.PaymentReceived;
 import com.acme.sales.model.repo.BookingConfirmationRepo;
 import com.acme.sales.model.utils.event.Event;
 import com.acme.sales.model.utils.event.EventHandler;
@@ -8,7 +9,7 @@ import com.acme.sales.model.utils.event.EventHandler;
 /**
  * Represents the Event Handler for PaymentReceived
  */
-public class PaymentReceivedHandler implements EventHandler  {
+public class PaymentReceivedHandler implements EventHandler<PaymentReceived>  {
 
     private final BookingConfirmationRepo  bookingConfirmationRepo;
 
@@ -20,11 +21,11 @@ public class PaymentReceivedHandler implements EventHandler  {
     }
 
     @Override
-    public void handle(Event event) {
+    public void handle(PaymentReceived event) {
         // This is where the event is handled
 
         // 1. Event payload is a PaymentAudit type
-        PaymentAudit paymentAudit = ((com.acme.sales.model.payment.PaymentReceived)  event).getPaymentAudit();
+        PaymentAudit paymentAudit = event.getPaymentAudit();
 
         // 2. Get the booking confirmation
         int  bookingReference = paymentAudit.getBookingReference();
